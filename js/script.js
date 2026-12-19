@@ -9,13 +9,32 @@ formulari.addEventListener("submit", function (event) {
 
    if (emri === "") {
     return;
-}
+   }
 
-const studenti = document.createElement("li");
-studenti.textContent = emri;
+   // Krijojmë elementin e studentit
+   const studenti = document.createElement("li");
 
-lista.appendChild(studenti);
+   // Krijojmë tekstin e emrit
+   const emriStudentit = document.createElement("span");
+   emriStudentit.textContent = emri;
 
-formulari.reset();
-fushaEmrit.focus();
+   // Krijojmë butonin Fshi
+   const butoniFshi = document.createElement("button");
+   butoniFshi.textContent = "Fshi";
+   butoniFshi.type = "button";
+   butoniFshi.className = "btn-fshi";
+
+   // Funksioni i fshirjes
+   butoniFshi.addEventListener("click", function () {
+    studenti.remove();
+   });
+
+   // Shtojmë elementet në listë
+   studenti.appendChild(emriStudentit);
+   studenti.appendChild(butoniFshi);
+   lista.appendChild(studenti);
+
+   // Pastrojmë formularin
+   formulari.reset();
+   fushaEmrit.focus();
 });
